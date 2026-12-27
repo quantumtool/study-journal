@@ -220,8 +220,11 @@ async function run() {
   async function handle(request, response) {
     const originHeader = request.headers.origin
     const fetchSite = request.headers['sec-fetch-site']
-    if (request.headers.host !== authority || (originHeader && originHeader !== origin) ||
-      (fetchSite && !['same-origin', 'none'].includes(fetchSite))) {
+    const openingPage = ['/', '/index.html'].includes(request.url) &&
+      request.method === 'GET' && request.headers['sec-fetch-dest'] === 'document'
+    const externalRequest = (originHeader && originHeader !== origin) ||
+      (fetchSite && !['same-origin', 'none'].includes(fetchSite))
+    if (request.headers.host !== authority || (externalRequest && !openingPage)) {
       throw new RequestError(403, '此服务只接受当前本机记事簿页面的请求。')
     }
 
