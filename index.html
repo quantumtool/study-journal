@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="在浏览器本地记录每一天，回看材料出处、AI参与和后续行动。">
+  <title>学习记事簿</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#records" data-view="records"><span class="brand-icon" aria-hidden="true"></span>学习记事簿</a>
+    <nav aria-label="视图">
+      <button type="button" class="nav-tab" data-view="records">每日记录</button>
+      <button type="button" class="nav-tab" data-view="graph">思维网络</button>
+      <button type="button" class="nav-tab" data-view="review">每日复盘</button>
+    </nav>
+    <div class="top-actions">
+      <button class="button quiet" type="button" id="backup-button">备份</button>
+      <button class="button primary" type="button" id="new-record">＋ 新增记录</button>
+    </div>
+  </header>
+
+  <main id="main-content"></main>
+  <dialog id="dialog" aria-label="记事簿"></dialog>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <noscript>这个记事簿需要启用 JavaScript。</noscript>
+
+  <script src="src/model.js"></script>
+  <script src="src/demo.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
