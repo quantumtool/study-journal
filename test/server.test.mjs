@@ -43,6 +43,9 @@ test('offline server offers the demo and only the declared routes', async t => {
   const home = await fetch(origin + '/')
   assert.equal(home.status, 200)
   assert.match(await home.text(), /学习记事簿/)
+  const navigationHeaders = { 'Sec-Fetch-Site': 'cross-site', 'Sec-Fetch-Dest': 'document' }
+  assert.equal((await fetch(origin + '/', { headers: navigationHeaders })).status, 200)
+  assert.equal((await fetch(origin + '/src/demo.js', { headers: navigationHeaders })).status, 403)
   const demo = await fetch(origin + '/src/demo.js')
   assert.equal(demo.headers.get('cross-origin-resource-policy'), 'same-origin')
   const script = await demo.text()
